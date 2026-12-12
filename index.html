@@ -6,86 +6,240 @@
 <title>Sohaib Awan | AI automation and DevOps</title>
 <meta name="description" content="Master's student at TH Köln building AI workflows and small AI systems. Looking for a working-student role in AI automation or DevOps in NRW or remote.">
 <style>
-:root{--bg:#fafaf8;--fg:#1c1c1c;--muted:#5c5c5c;--card:#fff;--line:#e3e3df;--accent:#0b6e4f}
-@media (prefers-color-scheme:dark){:root{--bg:#121413;--fg:#ececea;--muted:#a3a7a4;--card:#1a1d1c;--line:#2b2f2d;--accent:#5fd3a5}}
+:root{--bg:#f5f7f4;--fg:#14181a;--muted:#55605b;--card:rgba(255,255,255,.72);--node:#ffffff;--line:#d9dfd9;--a1:#0b8a63;--a2:#2563eb;--link:#0a6b4d;--glow:rgba(11,138,99,.16);--blob1:rgba(11,138,99,.22);--blob2:rgba(37,99,235,.16);--blob3:rgba(245,158,11,.12);--warn:#d97706}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0e0d;--fg:#eceeed;--muted:#9aa49f;--card:rgba(21,26,24,.72);--node:#121816;--line:#26302c;--a1:#4ade9f;--a2:#60a5fa;--link:#5fd3a5;--glow:rgba(74,222,159,.14);--blob1:rgba(74,222,159,.16);--blob2:rgba(96,165,250,.14);--blob3:rgba(251,191,36,.08);--warn:#fbbf24}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:56px 22px 40px}
-h1{font-size:2.3rem;line-height:1.15;margin:0 0 12px}
-h2{font-size:1.1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:48px 0 16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--link)}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+.blob{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);will-change:transform}
+.b1{background:var(--blob1);left:-12vmax;top:-14vmax;animation:drift1 26s ease-in-out infinite alternate}
+.b2{background:var(--blob2);right:-14vmax;top:10vmax;animation:drift2 32s ease-in-out infinite alternate}
+.b3{background:var(--blob3);left:25vw;bottom:-22vmax;animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-12vmax,14vmax) scale(.9)}}
+@keyframes drift3{to{transform:translate(10vmax,-12vmax) scale(1.2)}}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:980px;margin:0 auto;padding:12px 22px}
+nav::before{content:"";position:absolute;inset:0 0 0 0;z-index:-1;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-radius:0 0 14px 14px}
+.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;color:var(--fg)}
+.brand span{color:var(--a1)}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav ul a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.92rem;transition:color .2s,background .2s}
+nav ul a:hover,nav ul a.on{color:var(--fg);background:var(--glow)}
+main{max-width:980px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:72px}
+.hero{padding:72px 0 28px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:.9rem;color:var(--muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dot-live{width:9px;height:9px;border-radius:50%;background:var(--a1);position:relative}
+.dot-live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--a1);animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(3);opacity:0}}
+h1{font-size:clamp(2.5rem,8vw,4.4rem);line-height:1.05;margin:22px 0 10px;letter-spacing:-.03em}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2),var(--a1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.role{font-size:clamp(1.25rem,3.4vw,1.7rem);margin:0 0 18px;color:var(--muted);min-height:1.7em}
+.role b{color:var(--fg);font-weight:700}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--a1);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:1.15rem;max-width:44em}
+.links{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;border:1px solid var(--a1);text-decoration:none;font-weight:600;color:var(--fg);transition:transform .2s,box-shadow .2s,background .2s}
+.links a:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+.links a:first-child{background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent;color:#fff}
+.links a i{font-style:normal;display:inline-block;transition:transform .2s}
+.links a:hover i{transform:translateX(4px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0}
+.stat{padding:18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.1;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:.85rem;line-height:1.4;color:var(--muted)}
+h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:76px 0 18px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js h2.reveal::after{transform:scaleX(0)}
+.js h2.reveal.in::after{transform:scaleX(1)}
 p{margin:0 0 14px}
-a{color:var(--accent)}
-.lead{font-size:1.2rem}
-.links a{display:inline-block;margin:6px 10px 0 0;padding:9px 16px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600}
-.links a:first-child{background:var(--accent);color:var(--bg)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.1rem}
-.card h3 a{text-decoration:none}
-.tags{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
-.skills{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0}
-.skills li{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 12px;font-size:.95rem}
-.diagram{margin:16px 0 4px}.diagram svg{width:100%;height:auto;display:block}.dg rect{fill:var(--bg);stroke:var(--line);stroke-width:1.2}.dg text{fill:var(--fg);font:600 14px system-ui,sans-serif}.dg .s{fill:var(--muted);font:400 11.5px system-ui,sans-serif}.dg line,.dg path.ln{stroke:var(--muted);stroke-width:1.5;fill:none}.mk{fill:var(--muted)}figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
-footer{max-width:760px;margin:0 auto;padding:0 22px 48px;color:var(--muted);font-size:.9rem}
+.card{position:relative;isolation:isolate;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--a1);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.card:hover::before{opacity:1}
+.card h3{margin:0 0 8px;font-size:1.2rem}
+.card h3 a{text-decoration:none;color:var(--fg);background:linear-gradient(var(--a1),var(--a1)) 0 100%/0 2px no-repeat;transition:background-size .3s,color .3s}
+.card:hover h3 a{background-size:100% 2px;color:var(--link)}
+.card h3 a::after{content:" ↗";font-size:.85em;opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid .card{margin:0}
+.tags{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 11px;color:var(--muted);transition:color .2s,border-color .2s}
+.card:hover .tags li{color:var(--fg);border-color:var(--a1)}
+.diagram{margin:20px 0 4px}
+.dwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dwrap svg{width:100%;min-width:560px;height:auto;display:block}
+.dg rect{fill:var(--node);stroke:var(--line);stroke-width:1.3;animation:node 6s ease-in-out infinite}
+.dg text{fill:var(--fg);font:600 14px system-ui,sans-serif}
+.dg .s{fill:var(--muted);font:400 11.5px system-ui,sans-serif}
+.dg line,.dg path.ln{stroke:var(--muted);stroke-width:1.5;fill:none;stroke-dasharray:4 5;animation:flow 2.4s linear infinite;opacity:.8}
+.mk{fill:var(--muted)}
+.dg .n2 rect{animation-delay:.6s}.dg .n3 rect{animation-delay:1.4s}.dg .n4 rect{animation-delay:2.5s}.dg .n5 rect{animation-delay:3.4s}.dg .n6 rect{animation-delay:4.5s}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes node{0%,14%,100%{stroke:var(--line);stroke-width:1.3}5%,9%{stroke:var(--a1);stroke-width:2.4}}
+.pk{fill:var(--a1)}.pw{fill:var(--warn)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:0}
+.skills li{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 15px;font-size:.95rem;transition:transform .2s,border-color .2s,background .2s;cursor:default}
+.skills li:hover{transform:translateY(-3px) rotate(-1.5deg);border-color:var(--a1);background:var(--glow)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.copy{font:inherit;font-size:.9rem;cursor:pointer;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 14px;transition:border-color .2s,background .2s}
+.copy:hover{border-color:var(--a1);background:var(--glow)}
+footer{max-width:980px;margin:56px auto 0;padding:0 22px 48px;color:var(--muted);font-size:.9rem}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.js .skills li.reveal{transform:translateY(14px) scale(.92)}
+.js .skills li.reveal.in{transform:none}
+.js .skills li.reveal.in:hover{transform:translateY(-3px) rotate(-1.5deg)}
+@media (max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:44px}nav ul a{padding:6px 9px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}.js h2.reveal::after{transform:none}.dot-live::after{display:none}.dot{display:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>Hi, I'm Sohaib.</h1>
-<p class="lead">I'm a Master's student at TH Köln with a Computer Science Bachelor's. I build AI workflows and small AI systems, and I get them running reliably.</p>
-<p>I'm looking for a working-student role in AI automation or DevOps in NRW or remote. Languages: German, English.</p>
-<p class="links"><a href="https://github.com/Cheebo12">GitHub</a><a href="https://www.linkedin.com/in/sohaib-awan">LinkedIn</a><a href="mailto:sohaibawan37@gmail.com">Email</a></p>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<nav aria-label="Main">
+<a class="brand" href="#top">Sohaib<span>.</span></a>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+<main id="top">
+<section class="hero">
+<div class="reveal"><span class="pill"><span class="dot-live"></span>Open to a working-student role &middot; NRW or remote</span></div>
+<h1 class="reveal" style="--d:.08s">Hi, I'm <span class="grad">Sohaib</span>.</h1>
+<p class="role reveal" style="--d:.16s">I build <b><span id="type">AI workflows</span></b><span class="caret" aria-hidden="true"></span></p>
+<p class="lead reveal" style="--d:.24s">I'm a Master's student at TH Köln with a Computer Science Bachelor's. I build AI workflows and small AI systems, and I get them running reliably.</p>
+<p class="reveal" style="--d:.3s">I'm looking for a working-student role in AI automation or DevOps in NRW or remote. Languages: German, English.</p>
+<p class="links reveal" style="--d:.38s"><a href="https://github.com/Cheebo12">GitHub <i>&rarr;</i></a><a href="https://www.linkedin.com/in/sohaib-awan">LinkedIn <i>&rarr;</i></a><a href="mailto:sohaibawan37@gmail.com">Email <i>&rarr;</i></a></p>
+<div class="stats">
+<div class="stat reveal" style="--d:.1s"><b data-to="24" data-suf="/24">24/24</b><span>test requests triaged correctly</span></div>
+<div class="stat reveal" style="--d:.18s"><b>0</b><span>requests lost in a live rate-limit incident</span></div>
+<div class="stat reveal" style="--d:.26s"><b data-to="160" data-suf=" MB">160 MB</b><span>slim container image for the Kubernetes app</span></div>
+<div class="stat reveal" style="--d:.34s"><b data-to="60000" data-suf="+">60,000+</b><span>downloads on the Unity game I programmed</span></div>
+</div>
+</section>
 
-<h2>Projects</h2>
-<div class="card">
+<section id="projects">
+<h2 class="reveal">Projects</h2>
+<div class="card reveal">
 <h3><a href="https://github.com/Cheebo12/service-triage-bot">Service triage bot</a></h3>
 <p>Sorts incoming service requests by topic and urgency and drafts replies that a person approves before they are sent. Works with Gemini, OpenAI or Anthropic. It got 24 of 24 test requests right, and no request was lost during a live rate-limit incident.</p>
 <ul class="tags"><li>n8n</li><li>Postgres</li><li>Docker</li><li>LLM APIs</li></ul>
 <figure class="diagram">
+<div class="dwrap">
 <svg viewBox="0 0 720 210" role="img" aria-label="Triage bot flow: a request arrives by web form or e-mail, the n8n workflow triages it using an LLM router, saves the ticket and draft in Postgres, and a person approves the reply. Critical faults send a team chat alert.">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
 <g class="dg">
-<rect x="10" y="20" width="130" height="58" rx="8"/><text x="75" y="46" text-anchor="middle">Request</text><text x="75" y="65" text-anchor="middle" class="s">web form or e-mail</text>
-<rect x="190" y="20" width="170" height="58" rx="8"/><text x="275" y="46" text-anchor="middle">n8n workflow</text><text x="275" y="65" text-anchor="middle" class="s">validate, triage, route, draft</text>
-<rect x="410" y="20" width="130" height="58" rx="8"/><text x="475" y="46" text-anchor="middle">Postgres</text><text x="475" y="65" text-anchor="middle" class="s">ticket and draft saved</text>
-<rect x="590" y="20" width="120" height="58" rx="8"/><text x="650" y="46" text-anchor="middle">Person approves</text><text x="650" y="65" text-anchor="middle" class="s">sends the reply</text>
-<rect x="190" y="130" width="170" height="58" rx="8"/><text x="275" y="156" text-anchor="middle">LLM router</text><text x="275" y="175" text-anchor="middle" class="s">Gemini, Anthropic or OpenAI</text>
-<rect x="410" y="130" width="130" height="58" rx="8"/><text x="475" y="156" text-anchor="middle">Team chat</text><text x="475" y="175" text-anchor="middle" class="s">critical faults only</text>
+<g class="n1"><rect x="10" y="20" width="130" height="58" rx="8"/><text x="75" y="46" text-anchor="middle">Request</text><text x="75" y="65" text-anchor="middle" class="s">web form or e-mail</text></g>
+<g class="n2"><rect x="190" y="20" width="170" height="58" rx="8"/><text x="275" y="46" text-anchor="middle">n8n workflow</text><text x="275" y="65" text-anchor="middle" class="s">validate, triage, route, draft</text></g>
+<g class="n4"><rect x="410" y="20" width="130" height="58" rx="8"/><text x="475" y="46" text-anchor="middle">Postgres</text><text x="475" y="65" text-anchor="middle" class="s">ticket and draft saved</text></g>
+<g class="n5"><rect x="586" y="20" width="130" height="58" rx="8"/><text x="651" y="46" text-anchor="middle">Person approves</text><text x="651" y="65" text-anchor="middle" class="s">sends the reply</text></g>
+<g class="n3"><rect x="190" y="130" width="170" height="58" rx="8"/><text x="275" y="156" text-anchor="middle">LLM router</text><text x="275" y="175" text-anchor="middle" class="s">Gemini, Anthropic or OpenAI</text></g>
+<g class="n6"><rect x="410" y="130" width="130" height="58" rx="8"/><text x="475" y="156" text-anchor="middle">Team chat</text><text x="475" y="175" text-anchor="middle" class="s">critical faults only</text></g>
 <line x1="140" y1="49" x2="188" y2="49" marker-end="url(#ah)"/>
 <line x1="360" y1="49" x2="408" y2="49" marker-end="url(#ah)"/>
-<line x1="540" y1="49" x2="588" y2="49" marker-end="url(#ah)"/>
+<line x1="540" y1="49" x2="584" y2="49" marker-end="url(#ah)"/>
 <line x1="275" y1="80" x2="275" y2="128" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <path class="ln" d="M340 80V104H475V128" marker-end="url(#ah)"/>
 </g>
+<circle class="dot pk" r="4.5" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.1;1" path="M140 49H188"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.01;.09;.1;1"/></circle>
+<circle class="dot pk" r="4.5" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;0;0" keyTimes="0;.12;.22;.32;1" path="M275 80V128"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.12;.13;.31;.32;1"/></circle>
+<circle class="dot pk" r="4.5" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.36;.46;1" path="M360 49H408"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.36;.37;.45;.46;1"/></circle>
+<circle class="dot pk" r="4.5" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.5;.6;1" path="M540 49H584"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.5;.51;.59;.6;1"/></circle>
+<circle class="dot pw" r="4.5" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;.66;.86;1" path="M340 80V104H475V128"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.66;.67;.85;.86;1"/></circle>
 </svg>
+</div>
 <figcaption>How a request moves through the triage bot. Every customer-facing decision stays with a person.</figcaption>
 </figure>
 </div>
-<div class="card">
+<div class="grid">
+<div class="card reveal">
 <h3><a href="https://github.com/Cheebo12/AI-Measurement-Workflow-Assistant">RAG assistant</a></h3>
 <p>Answers questions about a 120-page technical manual and cites the page. It runs locally with Llama 3.2, Qdrant and LangChain.</p>
 <ul class="tags"><li>Python</li><li>Qdrant</li><li>Ollama</li><li>CI</li></ul>
 </div>
-<div class="card">
+<div class="card reveal" style="--d:.1s">
 <h3><a href="https://github.com/Cheebo12/k8s-login-app">Kubernetes deployment</a></h3>
 <p>A Node.js and MongoDB app on Minikube with a StatefulSet, Secrets and a deploy script tagged by git SHA, packaged in a 160 MB slim container image.</p>
 <ul class="tags"><li>Kubernetes</li><li>Docker</li><li>Node.js</li></ul>
 </div>
-<div class="card">
+<div class="card reveal" style="--d:.2s">
 <h3><a href="https://github.com/Cheebo12/kubernetes-ops-handbook">Kubernetes ops handbook</a></h3>
 <p>Practical Kubernetes debugging, automation and production-style scenarios.</p>
 </div>
+</div>
+</section>
 
-<h2>Skills</h2>
-<ul class="skills"><li>n8n</li><li>LLM APIs</li><li>RAG</li><li>Python</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>C# and Unity</li></ul>
+<section id="skills">
+<h2 class="reveal">Skills</h2>
+<ul class="skills"><li class="reveal">n8n</li><li class="reveal" style="--d:.05s">LLM APIs</li><li class="reveal" style="--d:.1s">RAG</li><li class="reveal" style="--d:.15s">Python</li><li class="reveal" style="--d:.2s">Docker</li><li class="reveal" style="--d:.25s">Kubernetes</li><li class="reveal" style="--d:.3s">CI/CD</li><li class="reveal" style="--d:.35s">C# and Unity</li></ul>
 
-<h2>Before this</h2>
-<p>Before my Master's, I was the only programmer in a team of five on a Unity mobile game with 60,000+ downloads.</p>
+<h2 class="reveal">Before this</h2>
+<p class="reveal">Before my Master's, I was the only programmer in a team of five on a Unity mobile game with 60,000+ downloads.</p>
+</section>
 
-<h2>Contact</h2>
-<p>The fastest way to reach me is email: <a href="mailto:sohaibawan37@gmail.com">sohaibawan37@gmail.com</a>. You can also find me on <a href="https://www.linkedin.com/in/sohaib-awan">LinkedIn</a>.</p>
+<section id="contact">
+<h2 class="reveal">Contact</h2>
+<div class="reveal contact"><p style="margin:0">The fastest way to reach me is email: <a href="mailto:sohaibawan37@gmail.com">sohaibawan37@gmail.com</a>. You can also find me on <a href="https://www.linkedin.com/in/sohaib-awan">LinkedIn</a>.</p><button class="copy" type="button" id="copy" hidden>Copy email</button></div>
+</section>
 </main>
 <footer>&copy; 2026 Sohaib Awan</footer>
+<script>
+(function(){
+var d=document,r=d.documentElement;
+try{
+r.classList.add('js');
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=d.querySelector('.progress');
+function onScroll(){var h=r.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+var els=[].slice.call(d.querySelectorAll('.reveal'));
+if('IntersectionObserver' in window&&!rm){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+els.forEach(function(e){io.observe(e)});
+}else{els.forEach(function(e){e.classList.add('in')})}
+
+function fmt(n,el){return n.toLocaleString('en-US')+(el.getAttribute('data-suf')||'')}
+function run(el){var to=+el.getAttribute('data-to'),t0=null;
+function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e),el);if(p<1)requestAnimationFrame(step)}
+el.textContent=fmt(0,el);requestAnimationFrame(step)}
+var nums=[].slice.call(d.querySelectorAll('[data-to]'));
+if('IntersectionObserver' in window&&!rm){
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target)}})},{threshold:.6});
+nums.forEach(function(n){io2.observe(n)});
+}
+
+var tw=d.getElementById('type');
+if(tw&&!rm){
+var ph=['AI workflows','n8n automations','LLM-powered tools','Kubernetes deployments'],i=0,j=0,del=false;
+(function tick(){var w=ph[i],delay=del?35:70;
+tw.textContent=w.slice(0,j);
+if(!del&&j===w.length){del=true;delay=1600}
+else if(del&&j===0){del=false;i=(i+1)%ph.length;delay=320}
+else{j+=del?-1:1}
+setTimeout(tick,delay)})();
+}
+
+[].forEach.call(d.querySelectorAll('.card'),function(c){
+c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')})});
+
+var links=[].slice.call(d.querySelectorAll('nav ul a'));
+if('IntersectionObserver' in window){
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+['projects','skills','contact'].forEach(function(id){var s=d.getElementById(id);if(s)so.observe(s)});
+}
+
+var cb=d.getElementById('copy');
+if(cb&&navigator.clipboard){cb.hidden=false;cb.addEventListener('click',function(){navigator.clipboard.writeText('sohaibawan37@gmail.com').then(function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy email'},1800)},function(){})})}
+}catch(err){r.classList.remove('js')}
+})();
+</script>
 <script data-goatcounter="https://cheebo12.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <noscript><img src="https://cheebo12.goatcounter.com/count?p=/&t=noscript" alt="" style="position:absolute;width:1px;height:1px;opacity:0"></noscript>
 </body>
